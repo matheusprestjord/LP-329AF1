@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratório da Programação</title>
+</head>
+<body>
+  <h2>Índice</h2>
+
+  <h3>1. Introdução</h3>
+  <ol>
+    <li>Objetivos do Trabalho</li>
+    <li>Breve Resumo</li>
+    <li>Bibliotecas usadas na estrutura modular</li>
+  </ol>
+
+   <h3>2. Funcionalidades Mínimas</h3>
+  <ol>
+    <li>Devolução do vetor ordenado por ordem crescente dos seus valores simétricos</li>
+    <li>Cálculo da soma de todos os elementos do vetor</li>
+    <li>Cálculo do cosseno (cos) da segunda metade dos elementos do vetor</li>
+    <li>Construção de uma matriz 12 por 12, em que cada linha é composta pelo vetor lido e por permutações dos seus valores</li>
+    <li>Identificação do valor mais próximo de 25</li>
+    <li>Devolução dos valores do vetor que são divisíveis por três</li>
+
+  </ol>
+
+   <h3>3. Versão mais Elaborada</h3>
+  <ol>
+    <li>Leitura de um novo vetor, e devolução de um vetor que mistura metade do primeiro vetor e metade do segundo</li>
+    <li>Identificação de todos os números primos no vetor inicial</li>
+    <li>Leitura de um novo vetor 1×12, cálculo e devolução da matriz 12×12 resultante do produto do vetor inicial como novo vetor gerado</li>
+    <li>Cálculo e apresentação da matriz transposta referida no ponto anterior </li>
+    <li>O programa apresenta adicionalmente uma página de ajuda, acessível pela entrada 7 no menu</li>
+    <li>O programa mostra alguma ajuda quando é executado a partir da linha de comando com a flag --help</li>
+  </ol>
+
+    <h3>4. Programa Final</h3>
+   <ul>
+     <li>Tratamento de argumentos da linha de comando</li>
+     <li>Leitura e validação do vetor inicial</li>
+     <li>Menu Básico e controle de fluxo</li>
+     <li>Menu Avançado e validação de pré-requisitos</li>
+     <li>Evolução desde o protótipo inicial</li>
+   </ul>
+
+    <h2>Conclusão</h2>
+
+     <h3>Código-Fonte Completo da Versão Final</h3>
+    <ul>
+      <li>Ficheiro de Cabeçalho (trabalhoGP.h)</li>
+      <li>Ficheiro de Implementação (trabalhoGP.c)</li>
+      <li>Programa Principal (trabalho.c)</li>
+    </ul>
+   
+    <h3>Código-Fonte do Protótipo Inicial e Makefile</h3>
+    <ul>
+      <li>Ficheiro de Cabeçalho (functions-team-9.h)</li>
+      <li>Ficheiro de Implementação (functions-team-9.c)</li>
+      <li>Programa Principal (main-team-9.c)</li>
+      <li>Makefile</li>
+    </ul>
+
+    <style>
+  hr {
+    margin: 40px 0; /* 40px em cima e em baixo, 0 nas laterais */
+  }
+</style>
+
+<hr>
+
+
+    <main>
+      <h2>1. Introdução</h2>
+      <h3>1.1- Objetivos do trabalho</h3>
+      <p>O presente relatório técnico documenta o desenvolvimento, a arquitetura e o funcionamento interno da solução implementada para a proposta de trabalho de grupo com o código 329AF1, no âmbito da unidade curricular de Laboratórios de Programação.</p>
+      <p>O objetivo central deste projeto consiste na criação de uma aplicação de consola escrita na linguagem C que solicite ao utilizador a introdução de exatamente 12 números inteiros, garantindo que cada valor pertença ao intervalo fechado [2,26] através de validação rigorosa de entrada. Após a leitura e armazenamento desses valores num vetor unidimensional de 12 posições, o programa disponibiliza uma interface interativa estruturada por menus que permite executar, pela ordem exata definida no enunciado, um conjunto de operações estatísticas, algébricas e matriciais.</p>
+      <p>De forma específica, o projeto divide-se em dois grandes patamares de complexidade:</p>
+      <style>
+  ul li {
+    margin-bottom: 8px;
+  }
+</style>
+      <ul>
+         <li>- Funcionalidades Mínimas: ordenação crescente dos valores simétricos do vetor, cálculo da soma total dos elementos, cálculo do cosseno trigonométrico da segunda metade do vetor, geração de uma matriz 12 × 12 formada pelo vetor original e pelas suas permutações circulares, identificação do elemento mais próximo de 25 e filtragem dos valores divisíveis por 3.</li>
+         <li>- Versão mais Elaborada: leitura de um segundo vetor para construção de um vetor híbrido (primeira metade do vetor inicial e segunda metade do novo vetor), identificação de todos os números primos presentes no vetor inicial, cálculo da matriz 12 × 12 resultante do produto externo entre o vetor inicial e um novo vetor 1 × 12, cálculo e apresentação da respetiva matriz transposta, integração de uma página de ajuda interna acessível pela opção 7 do menu e suporte para o argumento de linha de comandos--help.</li>
+      </ul>
+
+     <h3>Breve resumo</h3>
+     <p>Para assegurar legibilidade, reutilização de código e facilidade de manutenção, o projeto foi organizado segundo uma arquitetura modular composta por três ficheiros principais (apresentados integralmente no Anexo A):</p>
+     <style>
+  ul li {
+    margin-bottom: 8px;
+  }
+</style>
+     <ul>
+       <li>- trabalhoGP.h: ficheiro de cabeçalho (header file) que declara os protótipos de todas as funções de cálculo e de ajuda, protegido por diretivas de pré-processamento contra inclusões múltiplas.</li>
+       <li>- trabalhoGP.c: módulo de implementação que contém a definição detalhada de cada funcionalidade mínima (OP1 a OP6), das funcionalidades avançadas (OP21 a OP24) e das rotinas de ajuda (OPH e HelpMenu).</li>
+       <li>- trabalho.c: ficheiro principal que alberga a função main, responsável pelo tratamento de argumentos da linha de comandos (argc e argv), pela leitura e validação inicial do vetor de 12 números e pela gestão da máquina de estados que controla a navegação entre o menu básico e o menu avançado.</li>
+     </ul>
+     <p>Adicionalmente, o repositório do grupo inclui uma primeira versão de prototipagem (main-team-9.c, functions-team-9.c, functions-team-9.h e o respetivo makefile, disponíveis no Anexo B), 2</p>
+
+      <style>
+  hr {
+    margin: 40px 0; /* 40px em cima e em baixo, 0 nas laterais */
+  }
+</style>
+
+<hr>
+
+    <p>onde foram testadas as primeiras rotinas de leitura, ordenação, soma e cálculo de cossenos antes da expansão completa para os dois menus e todas as funcionalidades exigidas pelo enunciado.</p>
+    <h3>Bibliotecas usadas e estrutura modular</h3>
+    <p>Notopo dos ficheiros trabalho.c e trabalhoGP.c são incluídas as bibliotecas padrão da linguagem C necessárias para entrada/saída, gestão de processos, cálculos matemáticos e comparação de cadeias de caracteres, bem como o cabeçalho próprio do projeto:</p>
+ 
+    <ul>
+  <li><code>#include &lt;stdio.h&gt;</code></li>
+  <li><code>#include &lt;stdlib.h&gt;</code></li>
+  <li><code>#include &lt;math.h&gt;</code></li>
+  <li><code>#include &lt;string.h&gt;</code></li>
+  <li><code>#include "trabalhoGP.h"</code></li>
+</ul>
+   
+   <p>Cada diretiva #include desempenha um papel específico no programa:</p>
+   <style>
+  ul li {
+    margin-bottom: 8px;
+  }
+</style>
+    <ul>
+      <li>- &lt;stdio.h&gt; : disponibiliza as funções de entrada e saída formatada (printf e scanf), indispensáveis para a interação com o utilizador na consola.</li>
+      <li>- &lt;stdlib.h&gt; : fornece utilitários gerais da biblioteca padrão de C.</li>
+      <li>- &lt;math.h&gt;  : disponibiliza a função matemática cos(), utilizada para calcular o cosseno em radianos da segunda metade do vetor. Na compilação em ambientes Unix/Linux, exige a ligação com a biblioteca matemática através da opção-lm.</li>
+      <li>- &lt;string.h&gt; utilizada em trabalho.c para aceder à função strcmp(), que permite verificar se o utilizador passou a opção--help ao executar o programa na linha de comandos. </li>
+      <li>"trabalhoGP.h" ": estabelece a ligação entre o programa principal e as funções implementadas em trabalhoGP.c (Anexo A.1). As diretivas #ifndef FUNC_H, #define FUNC_H e #endif evitam erros de redeclaração caso o cabeçalho seja incluído múltiplas vezes, declarando os protótipos das operações (void OP1(int original[12]); até OP24) e das rotinas de ajuda (OPH e HelpMenu).</li>
+   </ul>
+  
+   <p>Para automatizar a compilação separada e a ligação dos ficheiros objeto (.o), o grupo elaborou também um makefile (Anexo B.4), que define o compilador cc, a regra padrão %.o : %.c e o alvo clean para remoção de binários e objetos intermédios.</p>
+    <style>
+  hr {
+    margin: 40px 0; /* 40px em cima e em baixo, 0 nas laterais */
+  }
+</style>
+
+<hr>
+
+  <h2> Capitulo 1 </h2>
+  <h3>Funcionalidades Mínimas</h3>
+  <p>Este capítulo analisa o núcleo algorítmico das seis funcionalidades mínimas implementadas no ficheiro trabalhoGP.c (listado integralmente no Anexo A.2), correspondentes às opções 1 a 6 do menu principal.</p>
+  <h3>Devolução do vetor ordenado por ordem crescente dos seus valores simétricos</h3>
+  <p>Afunção OP1 (Anexo A.2) começa por copiar os simétricos aditivos (−x) do vetor original[12] para um vetor auxiliar simetrico[12] (simetrico[i] =-1 * original[i];), preservando os dados iniciais intactos. De seguida, aplica o algoritmo Bubble Sort (ordenação por bolha) para dispor esses valores por ordem crescente:</p>
+  <pre><code>for (i = 0; i &lt; 12 - 1; i++)
+{
+  for (int j = 0; j &lt; 12 - i - 1; j++)
+  {
+    if (simetrico[j] &gt; simetrico[j + 1])
+    {
+      int aux = simetrico[j];
+      simetrico[j] = simetrico[j + 1];
+      simetrico[j + 1] = aux;
+    }
+  }
+}</code></pre>
+  <p>O ciclo externo executa as 11 passagens necessárias para 12 elementos e o ciclo interno compara pares adjacentes, permutando-os através da variável auxiliar aux sempre que o elemento da esquerda é superior ao da direita. A expressão 12- i- 1 evita comparações redundantes com os últimos i elementos já ordenados antes da impressão final.</p>
+  
+  <h3> Cálculo da soma de todos os elementos no vetor </h3>
+  <p>A função OP2 realiza o somatório linear (O(n)) dos 12 elementos armazenados no vetor inicial:</p>
+  <pre><code>int sum = 0;
+     for (i = 0; i < 12; i++)  {  
+      sum += original[i];
+     } 
+     printf("Soma dos números inseridos: %d\n", sum);
+  </code></pre>
+  <p>A variável acumuladora sum é explicitamente inicializada a 0 para evitar lixo de memória e, durante as 12 iterações do ciclo for, o operador composto += acumula cada posição do vetor.</p>
+  
+  <h3>Cálculo do coseno (cos) da segunda metade dos elementos no vetor</h3>
+  <p>A função OP3 (Anexo A.2) calcula o cosseno trigonométrico (cos(x), com x em radianos) exclusivamente para os elementos situados na segunda metade do vetor inicial (índices 6 a 11):</p>
+  <pre><code>float coseno[6];
+             for (i = 6; i < 12; i++)
+             {
+              coseno[i- 6] = cos(original[i]);
+             }
+             printf("Cosseno dos valores da segunda metade do vetor: ");
+             for (i = 0; i < 6; i++)
+              {
+                printf("cos(%d) = %f, ", original[i + 6], coseno[i]);
+              }
+  </code></pre>
+  <p>O deslocamento de índice i- 6 mapeia os elementos das posições 6...11 de original para as posições 0...5 do vetor local coseno[6], permitindo depois apresentar cada argumento par a par com o respetivo resultado.</p>
+  
+  <h3>Construção de uma matriz 12 por 12, em que cada linha é composta pelo vetor lido e por permutações dos seus valores</h3>
+  <p>A função OP4 (Anexo A.2) gera uma matriz circulante diretamente na consola sem necessidade de alocar uma matriz bidimensional auxiliar em memória, recorrendo à aritmética modular:</p>
+  <pre><code>
+    for (k = 0, i = 0; i < 11; i++, k++)
+      { 
+         for (int j = 0; j < 12; j++)
+          { 
+             printf("%i, ", original[(j + k) % 12]);
+               } 
+                printf("\n");
+              } 
+  </code></pre>
+                         
+  <p>Na primeira linha (k = 0), (j + 0) % 12 coincide com j, exibindo o vetor original pela ordem em que foi lido. A cada incremento de k, o início da leitura desloca-se uma posição para a direita e, quando j + k atinge 12, o operador % 12 faz o índice regressar circularmente ao início do vetor. Observa-se que a condição i < 11 imprime 11 linhas (k de 0 a 10), bastando usar i < 12 para exibir também a décima segunda linha.</p>
+ 
+  <h3>Identificação do valor mais próximo de 25</h3>
+  <p>A função OP5 percorre os 12 elementos do vetor inicial para determinar qual deles apresenta menor distância até ao alvo 25:</p>
+  <pre><code>
+    int prox = 0;
+     for (i = 0; i < 12; i++) 
+     { 
+      if (25- original[i] < 25- prox) 
+       { 
+         prox = original[i]; 
+        } 
+       } 
+        printf("O valor no vetor mais próximo de 25 é: %i", prox);
+  </code></pre>
+  <p>O candidato prox inicia-se a 0 (cuja distância a 25 é superior à de qualquer número válido do intervalo [2,26]). Como a comparação não utiliza valor absoluto (abs), entre valores x ≤ 25 a diferença minimiza-se em 25 (25 − 25 = 0), mas caso exista o número 26 no vetor, a expressão avalia 25 − 26 = −1 < 0, selecionando 26.</p>
+
+  <h3>Devolução dos valores do vetor que são divisíveis por três</h3>
+  <p>A função OP6 (Anexo A.2) filtra os múltiplos de 3 através do resto da divisão inteira (% 3 == 0) e utiliza a variável de estado algum para detetar o caso em que nenhum elemento satisfaz a condição:</p>
+  <pre><code>
+    int algum = 0; 
+     for (i = 0; i < 12; i++) 
+     { 
+       if (original[i] % 3 == 0) 
+        { 
+           algum = 1; 
+           printf("%i, ", original[i]); 
+              } 
+           } 
+            if (algum != 1) printf("Nenhum!");
+  </code></pre>
+
+  <style>
+  hr {
+    margin: 40px 0; /* 40px em cima e em baixo, 0 nas laterais */
+  }
+</style>
+
+<hr>
+
+<h2> Capitulo 2 </h2>
+<h3>Versão mais Elaborada</h3>
+<p>Este capítulo descreve o funcionamento essencial das seis funcionalidades adicionais correspondentes à versão mais elaborada do trabalho: as quatro operações algébricas e matriciais do menu avançado (OP21 a OP24) e os dois mecanismos de ajuda ao utilizador (OPH e HelpMenu), cuja listagem completa se encontra no Anexo A.2.</p>
+
+<h3>Leitura de um novo vetor, e devolução de um vetor que mistura metade do primeiro vetor e metade do segundo</h3>
+<p>Após solicitar e validar um novo vetor Novo[12] no intervalo fechado [2,26] mediante um ciclo do-while (Anexo A.2), a função OP21 constrói o vetor híbrido comb[12] num único ciclo de 6 iterações</p>
+<pre><code>
+  int comb[12]; 
+   for (i = 0; i < 6; i++) 
+    { 
+       comb[i] = original[i]; 
+        comb[i + 6] = Novo[i + 6];
+        }
+</code></pre>
+<p>Em cada iteração i de 0 a 5, a primeira metade de comb recebe os primeiros 6 elementos do vetor inicial (original[i]), enquanto a segunda metade (i + 6) recebe os últimos 6 elementos do novo vetor (Novo[i + 6]), imprimindo-se de seguida os 12 valores resultantes.</p>
+
+<h3>Identificação de todos os números primos no vetor inicial</h3>
+<p>A função OP22 (Anexo A.2) identifica os números primos presentes no vetor inicial. Como todos os elementos pertencem ao intervalo [2,26] e qualquer número composto n ≤ 26 possui pelo menos um divisor primo menor ou igual a ⌊√26⌋ = 5, basta testar a divisibilidade pelos 4 inteiros do conjunto {2,3,4,5}:</p>
+<pre><code>
+  for (int j = 2; j <= 5; j++) 
+  { 
+    if (original[i] == j) 
+     igual = 1; 
+      else if (original[i] % j != 0) 
+       primo = primo + 1; 
+       }
+</code></pre>
+<p>Para cada elemento original[i], se o número coincidir com o divisor de teste (original[i] == j), ativa-se a flag igual = 1; caso contrário, sempre que o resto da divisão por j for não nulo, incrementa-se o contador primo. De seguida, avalia-se a primalidade:</p>
+<pre><code>
+  if (igual == 0 && primo == 4) 
+   {printf("%i, ", original[i]);} 
+    else if (igual == 1 && primo == 3) 
+     {printf("%i, ", original[i]);}
+    
+</code></pre>
+<p>Se igual == 0 (números em [6,26]), o elemento é primo quando falha a divisão pelos 4 divisores (primo == 4). Se igual == 1 (números em {2,3,4,5}), coincidiu com um divisor, pelo que deve falhar a divisão nos restantes 3 (primo == 3) — aceitando 2, 3 e 5 e rejeitando o número composto 4 (que obtém primo == 2). No final de cada iteração, primo e igual são reinicializados a 0.</p>
+ 
+<h3>Leitura de um novo vetor 1×12, cálculo e devolução da matriz 12×12 resultante do produto do vetor inicial com o novo vetor gerado</h3>
+<p>Antes da definição de OP23 (Anexo A.2), é declarada a matriz global int matrizG[12][12]; para que o resultado do produto externo permaneça persistente em memória e possa ser acedido posteriormente pela função da transposta (OP24). Após ler e validar o novo vetor Novo[12] no intervalo [2,26], dois ciclos encadeados calculam a matriz 12 × 12:</p>
+<pre><code>
+  for (i = 0; i < 12; i++) 
+   { 
+     for (int j = 0; j < 12; j++) 
+      { 
+         matriz[i][j] = original[i] * Novo[j]; 
+          matrizG[i][j] = matriz[i][j]; 
+           printf("%i, ", matriz[i][j]); 
+           } 
+            printf("\n"); 
+           }
+</code></pre>
+<p>Cada entrada Mi,j resulta do produto escalar entre o elemento da linha original[i] e o elemento da coluna Novo[j], sendo simultaneamente copiada para matrizG[i][j] e apresentada na consola.</p>  
+
+<h3>Cálculo e apresentação da matriz transposta referida no ponto anterior</h3>
+<p>A função OP24 (Anexo A.2) declara a matriz local matrizT[12][12] e constrói a transposta da matriz global matrizG através da permutação direta dos índices de linha e coluna:</p>
+<pre><code>
+  for (i = 0; i < 12; i++) 
+   { 
+     for (int j = 0; j < 12; j++) 
+      { 
+         matrizT[i][j] = matrizG[j][i]; 
+          printf("%i, ", matrizT[i][j]); 
+           } 
+            printf("\n"); 
+           }
+</code></pre>
+<p>Ao atribuir matrizG[j][i] à posição matrizT[i][j], cada linha da matriz original passa a constituir a coluna correspondente da matriz transposta.</p>
+
+<h3>O programa apresenta adicionalmente uma página de ajuda, acessível pela entrada 7 no menu</h3>
+<p>A função OPH (listada integralmente no Anexo A.2) disponibiliza um guia rápido de consulta diretamente dentro da sessão interativa quando o utilizador escolhe a opção 7 do Menu Básico. A rotina exibe um resumo estruturado por blocos:</p>
+<ul>
+  <li>Sintaxe de invocação na linha de comandos (./trabalho e ./trabalho--help).</li>
+  <li>Resumo conciso de todas as opções do Menu Básico (0 a 7 e 10).</li>
+  <li>Resumo das opções do Menu Avançado (0 a 4), assinalando a dependência sequencial entre as opções 3 e 4.</li>
+</ul>
+
+<h3>O programa mostra alguma ajuda quando é executado a partir da linha de comandos com a flag--help</h3>
+<p>A função HelpMenu (Anexo A.2) é invocada diretamente pelo programa principal quando o executável é lançado com o argumento--help, fornecendo uma documentação técnica mais extensa sem iniciar a sessão interativa. Além da sintaxe de linha de comandos e da descrição pormenorizada dos menus básico e avançado, este ecrã explicita as regras de validação de entrada no intervalo [2,26], o mecanismo de confirmação (0) para regressar aos menus e a necessidade de ligar a biblioteca matemática (-lm) na compilação.</p>
+
+<style>
+  hr {
+    margin: 40px 0; /* 40px em cima e em baixo, 0 nas laterais */
+  }
+</style>
+
+<hr>
+
+<h2>Programa Final</h2>
+<p>Oficheiro trabalho.c (listado na íntegra no Anexo A.3) coordena toda a execução da aplicação através da função main, cujos mecanismos centrais de controlo são detalhados de seguida.</p>
+
+<h3>Tratamento de argumentos da linha de comandos</h3>
+<p>A assinatura int main(int argc, char *argv[]) permite inspecionar os parâmetros passados na invocação do executável antes de iniciar qualquer leitura interativa:</p>
+<pre><code>
+  if (argc == 2) 
+   { 
+     for (int i = 0; i < argc; i++) 
+      { 
+         if (strcmp(argv[i], "--help") == 0) 
+          HelpMenu(); 
+         } 
+          return 1; 
+         }
+</code></pre>
+<p>Quandooutilizador executa ./trabalho--help, o contador argc toma o valor 2 e strcmp(argv[i],--help") devolve 0, invocando HelpMenu() e terminando o programa de imediato com return 1;.</p>
+
+<h3>Leitura e validação do vetor inicial</h3>
+<p>Quando o programa é iniciado sem argumentos adicionais (argc == 1), solicita os 12 números inteiros para o vetor Nr[12] com validação de domínio em cada posição:</p>
+<pre><code>
+  for (i = 0; i < 12; i++) 
+   { 
+     do 
+     { 
+       scanf("%i", &Nr[i]); 
+        }while (Nr[i] < 2 || Nr[i] > 26); 
+       }
+</code></pre>
+<p>O ciclo do-while interior rejeita qualquer valor fora do intervalo fechado [2,26], repetindo a leitura até que seja introduzido um inteiro válido para cada uma das 12 posições.</p>
+
+<h3>Menu Básico e controlo de fluxo</h3>
+<p>A navegação entre menus é gerida por uma máquina de estados controlada pela variável estado (0 para o Menu Básico e 1 para o Menu Avançado). No ciclo while (estado == 0) (etiqueta menu1:), a entrada do utilizador é validada para aceitar apenas opções válidas:</p>
+<pre><code>
+  do 
+   { 
+     printf("Digita o número da funcionlaidade que desejas utilizar: "); 
+      scanf("%i", &func); 
+     } while (func != 10 && (func < 0 || func > 7));
+</code></pre>
+<p>Conforme o valor de func, uma estrutura condicional if / else if encaminha a execução para a saída do programa (0), para as funções OP1(Nr) a OP6(Nr), para a ajuda interna OPH() (7) ou altera estado = 1 (10) para transitar para o menu avançado. Após cada operação (func != 10), um ciclo do-while aguarda que o utilizador prima 0 (esperar != 0) antes de voltar a exibir o menu.</p>
+
+<h3>Menu Avançado e validação de pré-requisitos</h3>
+<p>No ciclo while (estado == 1) (etiqueta menu2:), a opção 0 repõe estado = 0 e regressa ao Menu Básico via goto menu1;, enquanto as opções 1 a 3 invocam OP21(Nr), OP22(Nr) e OP23(Nr). Para impedir o cálculo da transposta sobre uma matriz não inicializada, a opção 4 verifica a flag foi (ativada apenas após a execução de OP23):</p>
+<pre><code>
+  else if (func == 4) 
+   { 
+     if (foi != 1) 
+      { 
+         printf("Para utilizar esta função tem primeiro que utilizar a função 3 avançada!\n"); 
+         goto menu2; 
+         } 
+          OP24(Nr); 
+         }
+</code></pre>
+<p>Se foi != 1, o programa informa o utilizador, aguarda confirmação (percebeste != 0) e regressa a menu2: sem executar OP24(Nr).</p>
+
+<h3>Evolução desde o protótipo inicial</h3>
+<p>Antes da versão final, o grupo desenvolveu um protótipo experimental (main-team-9.c e functions-team-9.c, no Anexo B). Na passagem para a versão definitiva, corrigiram-se dois problemas técnicos detetados no protótipo:</p>
+<ul>
+  <li>- Na função cosenos de functions-team-9.c, o ciclo percorria i <= tamanho, acedendo uma posição além do fim do vetor, e main-team-9.c utilizava um ponteiro não inicializado (double *v_coseno). Em OP3, substituiu-se essa estrutura por um vetor estático devidamente dimensionado (float coseno[6]).</li>
+  <li>- Aordenação simples de functions-team-9.c foi adaptada em OP1 para calcular e ordenar os valores simétricos (−x) num vetor auxiliar sem modificar o vetor original lido do utilizador.</li>
+</ul>
+
+<h3>Conclusão</h3>
+<p>O desenvolvimento do projeto referente à proposta 329AF1 permitiu consolidar na prática os fundamentos da programação estruturada e modular em linguagem C. Através da separação clara entre interface (trabalhoGP.h), implementação algorítmica (trabalhoGP.c) e controlo de execução (trabalho.c), o grupo construiu uma aplicação robusta, legível e fiel a todos os requisitos funcionais especificados no enunciado.</p>
+<p>Ao longo das diferentes etapas do trabalho, foram aplicadas técnicas essenciais de engenharia de software, nomeadamente:</p>
+<ul>
+   <li>Validação defensiva de entradas do utilizador no intervalo [2,26] através de ciclos do-while, prevenindo estados inválidos nos cálculos subsequentes.</li>
+   <li>Manipulação eficiente de vetores unidimensionais e matrizes bidimensionais 12×12, incluindo algoritmos de ordenação (Bubble Sort), aritmética modular para permutações circulares, testes de primalidade otimizados até à raiz quadrada do limite superior e operações matriciais de produto externo e transposição.</li>
+   <li>Gestão de estado em aplicações de consola, garantindo a integridade do fluxo de execução através da verificação de pré-requisitos antes da transposição matricial e disponibilizando documentação acessível quer durante a utilização interativa (opção 7), quer através da linha de comandos (--help).</li>
+</ul>
+<p>Em suma, os objetivos propostos para a unidade curricular de Laboratórios de Programação foram plenamente atingidos, resultando numa solução funcional, bem estruturada e documentada.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
