@@ -12,7 +12,7 @@ int main (int argc,char *argv[])
         {
             if (strcmp(argv[i], "--help") == 0)
             {
-                HelpMenu();
+                OPH();
             }
         }
         return 1;

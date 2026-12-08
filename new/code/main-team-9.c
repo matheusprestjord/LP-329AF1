@@ -6,7 +6,13 @@
 
 #include "functions-team-9.h"
 
-/* Lê um valor por token, aceitando espaços e mudanças de linha como separadores. */
+/**
+ * @brief Lê um valor por token, aceitando espaços e mudanças de linha como separadores.
+ * 
+ * @param minimo 
+ * @param maximo 
+ * @return int 
+ */
 static int lerInteiro(int minimo, int maximo)
 {
     for (;;)
@@ -42,6 +48,13 @@ static int lerInteiro(int minimo, int maximo)
     }
 }
 
+/**
+ * @brief 
+ * 
+ * @param vetor 
+ * @return true 
+ * @return false 
+ */
 static bool lerVetor(int vetor[12])
 {
     printf("Insira 12 números de 2 a 26 incluindo: ");
@@ -77,6 +90,15 @@ static void mostrarMenuAvancado(void)
     puts("4. Apresentar a transposta da matriz do produto.");
 }
 
+/**
+ * @brief 
+ * 
+ * @param opcao 
+ * @param vetor 
+ * @param temProduto 
+ * @return true 
+ * @return false 
+ */
 static bool executarAvancada(int opcao, const int vetor[12], bool *temProduto)
 {
     switch (opcao)
