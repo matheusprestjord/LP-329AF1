@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "trabalhoGP.h"
+#include "functions-team-9.h"
 #include <string.h>
 
 int main (int argc,char *argv[])
@@ -17,7 +17,7 @@ int main (int argc,char *argv[])
         {
             if (strcmp(argv[i], "--help") == 0)
             {
-                OPH();
+                exibirMenuAjuda();
             }
         }
         return 1;
@@ -31,14 +31,13 @@ int main (int argc,char *argv[])
     //variável dos loops
     int i=0, k=0;
     //Vetor onde vamos guardar os números inseridos pelo utilizador
-    int Nr[12];
+    int vetorUtilizador[12];
    //Pede números de 2 a 26 ao utilizador e continua a pedir até um valor válido ser inserido
    while(i < 12) {
         printf("Insira %dº numero entre 2 e 26: ", i+1);
 
         if (scanf("%d", &k) == 1 && k <= 26 && k >= 2) {
-            printf("asdasdasdasdasdasdasd");
-            Nr[i] = k;
+            vetorUtilizador[i] = k;
             i += 1;
         } 
         else {
@@ -83,37 +82,37 @@ int main (int argc,char *argv[])
         if (func == 1)
         {
             //Função 1
-            OP1(Nr);
+            ordenarEspelhar(vetorUtilizador);
         }
         else if (func == 2)
         {
             //Função 2
-            OP2(Nr);
+            somarElementos(vetorUtilizador);
         }
         else if (func == 3)
         {
             //Função 3
-            OP3(Nr);
+            cosSegundaMetade(vetorUtilizador);
         }
         else if (func == 4)
         {
             //Função 4
-            OP4(Nr);
+            matrizPermutada12(vetorUtilizador);
         }
         else if (func == 5)
         {
             //Função 5
-            OP5(Nr);
+            elementoMaisProximo25(vetorUtilizador);
         }
         else if (func == 6)
         {
             //Função 6
-            OP6(Nr);
+            elementosDivisiveis3(vetorUtilizador);
         }
         else if(func == 7)
         {
             //Página de ajuda
-            OPH();
+            exibirMenuAjuda();
         }
         else if(func == 10)
         {
@@ -160,18 +159,18 @@ int main (int argc,char *argv[])
         else if (func == 1)
         {
             //Função 1 avançada
-           OP21(Nr);
+           novaSegundaMetade(vetorUtilizador);
         }
         else if (func == 2)
         {
             //Função 2 avançada
-            OP22(Nr);
+            elementosPrimos(vetorUtilizador);
         }
         else if (func == 3)
         {
             //Função 3 avançada
             foi = 1;
-            OP23(Nr);
+            matrizProduto12(vetorUtilizador);
         }
         else if (func == 4)
         {
@@ -186,8 +185,9 @@ int main (int argc,char *argv[])
                 }while(percebeste != 0);
                 goto menu2;
             }
+
             //Função 4 avançada
-            OP24();
+            matrizTransposta();
         }
         
         do

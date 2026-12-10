@@ -3,9 +3,9 @@ CFLAGS = -Wall -Wextra -g
 LDFLAGS = -lm
 
 TARGET = trabalho
-SRCS = trabalho.c trabalhoGP.c
+SRCS = main-team-9.c functions-team-9.c
 OBJS = $(SRCS:.c=.o)
-HDRS = trabalhoGP.h
+HDRS = functions-team-9.h
 
 all: $(TARGET)
 

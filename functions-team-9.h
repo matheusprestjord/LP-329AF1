@@ -1,31 +1,28 @@
 #ifndef FUNC_H
 #define FUNC_H
 
-void OP1 (int original[12]);
+void ordenarEspelhar (int original[12]);
 
-void OP2 (int original[12]);
+void somarElementos (int original[12]);
 
-void OP3 (int original[12]);
+void cosSegundaMetade (int original[12]);
 
-void OP4 (int original[12]);
+void matrizPermutada12 (int original[12]);
 
-void OP5 (int original[12]);
+void elementoMaisProximo25 (int original[12]);
 
-void OP6 (int original[12]);
+void elementosDivisiveis3 (int original[12]);
 
-void OPH (void);
+void exibirMenuAjuda (void);
 
-void OP21 (int original[12]);
+void novaSegundaMetade (int original[12]);
 
-void OP22 (int original[12]);
+void elementosPrimos (int original[12]);
 
-void OP23 (int original[12]);
+void matrizProduto12 (int original[12]);
 
-void OP24 ();
+void matrizTransposta ();
 
-void HelpMenu (void);
-
-
-
+//void HelpMenu (void);
 
 #endif

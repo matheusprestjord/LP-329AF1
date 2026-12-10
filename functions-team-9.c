@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "trabalhoGP.h"
+#include "functions-team-9.h"
 
 /*void HelpMenu (void)
 {
@@ -81,7 +81,7 @@
  * 
  * @param original vetor original.
  */
-void OP1 (int original[12])
+void ordenarEspelhar (int original[12])
 {
     int i;
     int simetrico[12];
@@ -116,7 +116,7 @@ void OP1 (int original[12])
  * 
  * @param original vetor original.
  */
-void OP2 (int original[12])
+void somarElementos (int original[12])
 {
     int i;
     int sum = 0;
@@ -132,7 +132,7 @@ void OP2 (int original[12])
  * 
  * @param original vetor original.
  */
-void OP3 (int original[12])
+void cosSegundaMetade (int original[12])
 {
     int i;
      //Função 3
@@ -154,7 +154,7 @@ void OP3 (int original[12])
  * 
  * @param original vetor original.
  */
-void OP4 (int original[12])
+void matrizPermutada12 (int original[12])
 {
     int k;
     int i;
@@ -174,7 +174,7 @@ void OP4 (int original[12])
  * 
  * @param original vetor original.
  */
-void OP5 (int original[12])
+void elementoMaisProximo25 (int original[12])
 {
     int i;
     int prox = 0;
@@ -193,7 +193,7 @@ void OP5 (int original[12])
  * 
  * @param original vetor original.
  */
-void OP6 (int original[12])
+void elementosDivisiveis3 (int original[12])
 {
      //Função 6
      int i;
@@ -217,7 +217,7 @@ void OP6 (int original[12])
  * @brief função que exibe o menu de ajuda.
  * 
  */
-void OPH (void)
+void exibirMenuAjuda (void)
 {
     //Função 7
     //Menu de ajuda
@@ -251,7 +251,7 @@ void OPH (void)
  * 
  * @param original vetor original.
  */
-void OP21(int original[12])
+void novaSegundaMetade(int original[12])
 {
      //Função 8
         int i;
@@ -284,7 +284,7 @@ void OP21(int original[12])
  * 
  * @param original vetor original.
  */
-void OP22(int original[12])
+void elementosPrimos(int original[12])
 {
     //Função 9
     //Para sabermos se algum número num intervalo (por exemplo de 2 a 26) é primo só precisamos de testar com números de 2 a raiz de 26
@@ -335,7 +335,7 @@ int matrizG[12][12];
  * 
  * @param original vetor original.
  */
-void OP23 (int original[12])
+void matrizProduto12 (int original[12])
 {
 
     //Função 10
@@ -368,7 +368,7 @@ void OP23 (int original[12])
  * @brief escreve no terminal a matriz, fornecida pela função OP23, transposta.
  * 
  */
-void OP24 ()
+void matrizTransposta ()
 {
     int i;
     //Função 4 avançada
